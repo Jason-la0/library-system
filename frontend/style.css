@@ -1,0 +1,242 @@
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --border: #e3ded3;
+  --primary: #2f5d50;
+  --primary-hover: #244a3f;
+  --available: #2f855a;
+  --available-bg: #e6f4ea;
+  --borrowed: #b45309;
+  --borrowed-bg: #fdf0e1;
+  --error: #b91c1c;
+  --error-bg: #fdecec;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+code { font-family: ui-monospace, Consolas, monospace; }
+
+/* ---------- 頂部列 ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand h1 { margin: 0; font-size: 1.5rem; }
+.subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.connection { text-align: right; }
+
+.switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--bg);
+}
+
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+
+.switch span {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.switch input:checked + span {
+  background: var(--primary);
+  color: #fff;
+}
+
+.switch input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.current-url { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+.current-url code { color: var(--text); font-weight: 600; }
+
+/* ---------- 模擬工具列 ---------- */
+.mock-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: #fff8e6;
+  border-bottom: 1px solid #f1e2b8;
+  font-size: 0.9rem;
+}
+
+.mock-tools.hidden { display: none; }
+.mock-tools select { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); }
+.hint { color: var(--muted); font-size: 0.8rem; }
+
+/* ---------- 版面 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.side { display: flex; flex-direction: column; gap: 20px; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.panel-head h2 { margin: 0; }
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg); }
+
+/* ---------- 書籍卡片 ---------- */
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.book-card .book-id { font-size: 0.8rem; color: var(--muted); }
+.book-card h3 { margin: 0; font-size: 1.05rem; }
+.book-card .author { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.book-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+.book-actions .btn { flex: 1; }
+
+.status {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.status.available { color: var(--available); background: var(--available-bg); }
+.status.borrowed { color: var(--borrowed); background: var(--borrowed-bg); }
+
+.empty, .loading { color: var(--muted); padding: 20px 0; }
+
+.error-box {
+  color: var(--error);
+  background: var(--error-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 查詢 ---------- */
+.search-form { display: flex; gap: 8px; }
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.search-result { margin-top: 12px; }
+
+/* ---------- API 紀錄 ---------- */
+.api-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 340px;
+  overflow-y: auto;
+  font-size: 0.82rem;
+}
+
+.api-log li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.api-log .method { font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+.api-log .code { font-weight: 700; font-family: ui-monospace, Consolas, monospace; }
+.api-log .code.ok { color: var(--available); }
+.api-log .code.fail { color: var(--error); }
+.api-log .path { font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+.api-log .meta { grid-column: 1 / -1; color: var(--muted); }
+
+/* ---------- 提示訊息 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { background: var(--available); }
+.toast.error { background: var(--error); }
+
+/* ---------- 手機版 ---------- */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; padding: 0 16px; }
+  .topbar { padding: 16px; }
+  .connection { text-align: left; }
+  .mock-tools { padding: 10px 16px; }
+}

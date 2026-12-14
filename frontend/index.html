@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>圖書館系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>圖書館系統</h1>
+      <p class="subtitle">API First Demo · 依照 openapi.yaml 開發</p>
+    </div>
+
+    <div class="connection">
+      <div class="switch" role="radiogroup" aria-label="選擇 API 服務">
+        <label>
+          <input type="radio" name="server" value="mock" checked>
+          <span>Prism 模擬服務</span>
+        </label>
+        <label>
+          <input type="radio" name="server" value="real">
+          <span>FastAPI 後端</span>
+        </label>
+      </div>
+      <p class="current-url">目前連線：<code id="current-url"></code></p>
+    </div>
+  </header>
+
+  <!-- 只在模擬服務模式顯示：透過 Prefer header 要求 Prism 回傳指定狀態碼 -->
+  <section id="mock-tools" class="mock-tools">
+    <label for="mock-code">模擬回應狀態碼</label>
+    <select id="mock-code">
+      <option value="">預設（成功範例）</option>
+      <option value="404">404 查無書籍</option>
+      <option value="409">409 借還狀態衝突</option>
+      <option value="422">422 輸入格式錯誤</option>
+    </select>
+    <span class="hint">只影響借閱、歸還與查詢指定書籍；測試完請改回預設。</span>
+  </section>
+
+  <main class="layout">
+    <section class="panel books-panel">
+      <div class="panel-head">
+        <h2>所有書籍</h2>
+        <button id="refresh-btn" class="btn btn-ghost" type="button">重新整理</button>
+      </div>
+      <div id="book-list" class="book-list" aria-live="polite"></div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>查詢指定書籍</h2>
+        <form id="search-form" class="search-form">
+          <input id="search-id" type="number" min="1" step="1" placeholder="輸入書籍編號，例如 1" required>
+          <button class="btn btn-primary" type="submit">查詢</button>
+        </form>
+        <div id="search-result" class="search-result"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>API 紀錄</h2>
+          <button id="clear-log-btn" class="btn btn-ghost" type="button">清除</button>
+        </div>
+        <ol id="api-log" class="api-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
