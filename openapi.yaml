@@ -1,0 +1,189 @@
+openapi: 3.0.3
+info:
+  title: 圖書館系統 API
+  version: 1.0.0
+  description: |
+    查詢館藏並借還書籍。available 為 true 表示可借，false 表示已借出。
+    Prism 提供各操作的範例回應。展示連續借還造成的狀態變化時，請使用 FastAPI 後端。
+servers:
+  - url: http://localhost:4010
+    description: Prism 模擬服務
+  - url: http://localhost:8000
+    description: FastAPI 後端
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      summary: 查詢所有書籍
+      responses:
+        '200':
+          description: 回傳所有館藏，包含已借出的書籍。沒有館藏時回傳空陣列。
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+              example:
+                - id: 1
+                  title: 軟體工程
+                  author: Ian Sommerville
+                  available: true
+  /books/{id}:
+    get:
+      operationId: getBook
+      summary: 查詢指定書籍
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 書籍編號
+          schema:
+            $ref: '#/components/schemas/BookId'
+          example: 1
+      responses:
+        '200':
+          description: 找到指定書籍，回傳目前的借閱狀態。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+              examples:
+                available:
+                  $ref: '#/components/examples/AvailableBook'
+        '404':
+          $ref: '#/components/responses/BookNotFound'
+        '422':
+          $ref: '#/components/responses/InvalidInput'
+  /borrow:
+    post:
+      operationId: borrowBook
+      summary: 借閱書籍
+      requestBody:
+        $ref: '#/components/requestBodies/BookAction'
+      responses:
+        '200':
+          description: 借閱成功，回傳更新後的書籍，available 為 false。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+              examples:
+                borrowed:
+                  $ref: '#/components/examples/BorrowedBook'
+        '404':
+          $ref: '#/components/responses/BookNotFound'
+        '409':
+          description: 這本書已借出，無法重複借閱。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: 書籍已借出
+        '422':
+          $ref: '#/components/responses/InvalidInput'
+  /return:
+    post:
+      operationId: returnBook
+      summary: 歸還書籍
+      requestBody:
+        $ref: '#/components/requestBodies/BookAction'
+      responses:
+        '200':
+          description: 歸還成功，回傳更新後的書籍，available 為 true。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+              examples:
+                returned:
+                  $ref: '#/components/examples/AvailableBook'
+        '404':
+          $ref: '#/components/responses/BookNotFound'
+        '409':
+          description: 這本書目前沒有借出，無法辦理歸還。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: 書籍尚未借出
+        '422':
+          $ref: '#/components/responses/InvalidInput'
+components:
+  schemas:
+    BookId:
+      type: integer
+      minimum: 1
+      description: 館藏中唯一的書籍編號
+    Book:
+      type: object
+      required: [id, title, author, available]
+      properties:
+        id:
+          $ref: '#/components/schemas/BookId'
+        title:
+          type: string
+          description: 書名
+        author:
+          type: string
+          description: 作者
+        available:
+          type: boolean
+          description: 可借閱時為 true，已借出時為 false。
+    BookActionInput:
+      type: object
+      required: [book_id]
+      properties:
+        book_id:
+          $ref: '#/components/schemas/BookId'
+    Error:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+          description: 錯誤原因
+  examples:
+    AvailableBook:
+      summary: 可借閱的書籍
+      value:
+        id: 1
+        title: 軟體工程
+        author: Ian Sommerville
+        available: true
+    BorrowedBook:
+      summary: 已借出的書籍
+      value:
+        id: 1
+        title: 軟體工程
+        author: Ian Sommerville
+        available: false
+  requestBodies:
+    BookAction:
+      description: 指定要借閱或歸還的書籍。
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BookActionInput'
+          example:
+            book_id: 1
+  responses:
+    BookNotFound:
+      description: 查無指定編號的書籍。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            detail: 找不到指定的書籍
+    InvalidInput:
+      description: 缺少必要資料，或書籍編號不符合正整數格式。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            detail: 請提供有效的正整數書籍編號
