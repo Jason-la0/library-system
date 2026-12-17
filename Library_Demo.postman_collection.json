@@ -1,0 +1,544 @@
+{
+  "info": {
+    "name": "Library Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "從此 Collection 建立 Mock Server。部署後在 baseUrl 填入完整 Mock URL，即可從 Postman 發送請求。範例使用書籍 1，不存在的書籍使用 999。借還狀態由 FastAPI 實作；展示衝突時可在請求加上 x-mock-response-code: 409。"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://your-mock-id.mock.pstmn.io",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "查詢所有書籍",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/books",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books"
+          ]
+        },
+        "header": []
+      },
+      "response": [
+        {
+          "name": "listBooks 200",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "header": []
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"軟體工程\",\n    \"author\": \"Ian Sommerville\",\n    \"available\": true\n  }\n]",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "查詢指定書籍",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/books/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "books",
+            "1"
+          ]
+        },
+        "header": []
+      },
+      "response": [
+        {
+          "name": "getBook 200",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/books/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books",
+                "1"
+              ]
+            },
+            "header": []
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"軟體工程\",\n  \"author\": \"Ian Sommerville\",\n  \"available\": true\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "getBook 404",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/books/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books",
+                "999"
+              ]
+            },
+            "header": []
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"找不到指定的書籍\"\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "getBook 422",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/books/0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books",
+                "0"
+              ]
+            },
+            "header": []
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"請提供有效的正整數書籍編號\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "借閱書籍",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/borrow",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "borrow"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"book_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "borrowBook 200",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/borrow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "borrow"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"軟體工程\",\n  \"author\": \"Ian Sommerville\",\n  \"available\": false\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "borrowBook 404",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/borrow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "borrow"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"找不到指定的書籍\"\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "borrowBook 409",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/borrow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "borrow"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"書籍已借出\"\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "borrowBook 422",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/borrow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "borrow"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"請提供有效的正整數書籍編號\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "歸還書籍",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/return",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "return"
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"book_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "returnBook 200",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "return"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"title\": \"軟體工程\",\n  \"author\": \"Ian Sommerville\",\n  \"available\": true\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "returnBook 404",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "return"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"找不到指定的書籍\"\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "returnBook 409",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "return"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"書籍尚未借出\"\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "returnBook 422",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/return",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "return"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"book_id\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "body": "{\n  \"detail\": \"請提供有效的正整數書籍編號\"\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    }
+  ]
+}
